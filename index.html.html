@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yashvi Missing Meter</title>
+<meta name="claude:search" content="A playful Hinglish missing-you meter for Yashvi with a Send a hug button. Tap to push a dial needle up through levels like Htt, Pagal hai kya and Chup oye chup, while two cartoon figures slide closer until they share a big hug. Blush pink and plum, vintage gauge look. Also known as a miss-you meter or love meter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7e4e9; --face:#fff8f1; --ink:#2d1b3d; --soft:#7a5f86; --needle:#e0245e; --brass:#c9993a; --line:#e3c9d1;
+  --z1:#f3b6c7; --z2:#ec8fab; --z3:#e0245e; --z4:#b3124a; --z5:#6e0b3a;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1d1226; --face:#2a1a38; --ink:#fbe9ef; --soft:#c3a6cf; --needle:#ff4d83; --line:#44305a;}
+}
+:root[data-theme="dark"]{--bg:#1d1226; --face:#2a1a38; --ink:#fbe9ef; --soft:#c3a6cf; --needle:#ff4d83; --line:#44305a;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center;padding:28px 18px 44px}
+main{width:100%;max-width:520px;text-align:center}
+h1{font-family:Gloock,Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.4rem,9vw,3.6rem);line-height:1.02;margin:8px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--soft);margin:0 0 22px;font-size:1.02rem}
+.card{background:var(--face);border:2px solid var(--brass);border-radius:28px 28px 22px 22px;padding:18px 14px 20px;box-shadow:0 0 0 6px var(--bg),0 0 0 8px var(--line)}
+svg{width:100%;height:auto;display:block}
+.needle{transform-origin:200px 200px;transform:rotate(var(--a));transition:transform .9s cubic-bezier(.34,1.56,.64,1)}
+.shake .needle{animation:shake .12s linear infinite}
+@keyframes shake{0%{transform:rotate(calc(var(--a) + 1.6deg))}50%{transform:rotate(calc(var(--a) - 1.6deg))}100%{transform:rotate(calc(var(--a) + 1.6deg))}}
+.status{font-family:Gloock,Georgia,serif;font-size:1.7rem;margin:6px 0 2px;min-height:1.9em}
+.note{color:var(--soft);margin:0;min-height:2.8em;font-size:1rem}
+.bubble{display:inline-block;min-height:2.6em;margin-top:24px;padding:8px 18px;border-radius:18px;background:var(--ink);color:var(--bg);font-weight:700;font-size:1.05rem;position:relative;visibility:hidden}
+.bubble.on{visibility:visible;animation:pop .35s cubic-bezier(.34,1.56,.64,1)}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+button{font:inherit;cursor:pointer;border:0}
+.big{font-weight:700;font-size:1.15rem;color:#fff;background:var(--needle);border-radius:999px;padding:16px 36px;margin-top:14px;box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .08s,box-shadow .08s}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.small{font-weight:500;font-size:.98rem;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:999px;padding:10px 18px}
+.small:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.count{color:var(--soft);margin:16px 0 0;font-size:.95rem}
+.hugcard{margin-top:26px;padding:16px 12px 18px}
+.fig{transition:transform .9s cubic-bezier(.34,1.3,.64,1)}
+.cap{font-family:Gloock,Georgia,serif;font-size:1.35rem;margin:6px 0 0}
+.heart{fill:var(--needle);opacity:0;font-size:26px}
+.hug .heart{animation:rise 2.2s ease-out infinite}
+.hug .h2{animation-delay:.7s}.hug .h3{animation-delay:1.4s}
+@keyframes rise{0%{opacity:0;transform:translateY(12px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-46px) scale(1.2)}}
+.row .big{padding:16px 26px;margin-top:0}
+.hugbtn{background:var(--ink);color:var(--bg)}
+.love{color:var(--soft);margin:4px 0 0;min-height:1.6em}
+#hugs{margin-top:4px}
+.burst{position:fixed;pointer-events:none;color:var(--needle);z-index:20;animation:fly 1s ease-out forwards}
+@keyframes fly{from{transform:translate(0,0) scale(.5);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.burst{display:none}}
+@media (prefers-reduced-motion:reduce){.needle,.fig{transition:none}.shake .needle,.hug .heart{animation:none}.hug .heart{opacity:1}.bubble.on{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Yashvi Missing Meter</h1>
+  <p class="sub">Tap the button and see how much she’s being missed.</p>
+
+  <div class="card" id="dial">
+    <svg viewBox="0 0 400 235" role="img" aria-label="Gauge showing how much Yashvi is missed">
+      <g id="zones"></g><g id="ticks"></g>
+      <g id="labels" font-family="DM Sans, system-ui, sans-serif" font-size="12" fill="currentColor" text-anchor="middle"></g>
+      <g class="needle" id="needle"><polygon points="196,200 204,200 200,52" fill="var(--needle)"/></g>
+      <circle cx="200" cy="200" r="15" fill="var(--ink)"/><circle cx="200" cy="200" r="5" fill="var(--brass)"/>
+    </svg>
+    <p class="status" id="status" aria-live="polite"></p>
+    <p class="note" id="note"></p>
+  </div>
+
+  <div class="bubble" id="bubble"></div><br>
+  <div class="row"><button class="big" id="miss" type="button">I miss Yashvi</button><button class="big hugbtn" id="hug" type="button">Send a hug</button></div>
+  <div class="row">
+    <button class="small" id="chup" type="button">Chup oye chup</button>
+    <button class="small" id="bye" type="button">Gud bye gang!</button>
+  </div>
+  <p class="count" id="count"></p>
+  <p class="count" id="hugs"></p>
+
+  <div class="card hugcard" id="scene">
+    <svg viewBox="0 0 400 206" role="img" aria-label="Two cartoon friends moving closer until they hug">
+      <line x1="20" y1="178" x2="380" y2="178" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+      <g class="fig" id="figL" transform="translate(110,0)">
+        <line x1="0" y1="102" x2="46" y2="118" stroke="#6a4a8c" stroke-width="15" stroke-linecap="round"/>
+        <rect x="-24" y="84" width="48" height="92" rx="22" fill="#6a4a8c"/>
+        <circle cx="0" cy="60" r="24" fill="#f1c3a0"/>
+        <path d="M-24,56 A24 24 0 0 1 24,56 Q0,42 -24,56Z" fill="#2d1b3d"/>
+        <circle cx="-8" cy="62" r="2.4" fill="#2d1b3d"/><circle cx="8" cy="62" r="2.4" fill="#2d1b3d"/>
+        <circle cx="-14" cy="69" r="4" fill="#f08fa8" opacity=".6"/><circle cx="14" cy="69" r="4" fill="#f08fa8" opacity=".6"/>
+        <path d="M-8,70 Q0,77 8,70" fill="none" stroke="#2d1b3d" stroke-width="2" stroke-linecap="round"/>
+        <text y="198" text-anchor="middle" font-size="13" fill="var(--soft)" font-family="DM Sans, sans-serif">Me</text>
+      </g>
+      <g class="fig" id="figR" transform="translate(290,0)">
+        <rect x="-27" y="34" width="54" height="72" rx="24" fill="#2d1b3d"/>
+        <line x1="0" y1="102" x2="-46" y2="118" stroke="#e0245e" stroke-width="15" stroke-linecap="round"/>
+        <rect x="-24" y="84" width="48" height="92" rx="22" fill="#e0245e"/>
+        <circle cx="0" cy="60" r="24" fill="#e9b794"/>
+        <path d="M-24,56 A24 24 0 0 1 24,56 Q0,42 -24,56Z" fill="#2d1b3d"/>
+        <circle cx="-8" cy="62" r="2.4" fill="#2d1b3d"/><circle cx="8" cy="62" r="2.4" fill="#2d1b3d"/>
+        <circle cx="-14" cy="69" r="4" fill="#f08fa8" opacity=".6"/><circle cx="14" cy="69" r="4" fill="#f08fa8" opacity=".6"/>
+        <path d="M-8,70 Q0,77 8,70" fill="none" stroke="#2d1b3d" stroke-width="2" stroke-linecap="round"/>
+        <text y="198" text-anchor="middle" font-size="13" fill="var(--soft)" font-family="DM Sans, sans-serif">Yashvi</text>
+      </g>
+      <text class="heart h1" x="178" y="40">♥</text>
+      <text class="heart h2" x="196" y="30">♥</text>
+      <text class="heart h3" x="214" y="42">♥</text>
+    </svg>
+    <p class="cap" id="cap"></p>
+    <p class="love" id="love"></p>
+  </div>
+</main>
+<script>
+(function(){
+  var CX=200,CY=200,level=0,taps=0,hugs=0,holding=false;
+  var loveLines=["Pagal hai kya? Itna miss kiya? Aaja, hug le.","Door hai par meter ko sab pata hai.","Ek hamara badhiya hug, ab chup oye chup."];
+  var levels=[
+    ["Htt!","Bas thoda sa yaad aayi. Abhi toh meter hila bhi nahi."],
+    ["Pagal hai kya?","Naam baar-baar zubaan par aa raha hai."],
+    ["Kaisi baatien krta hai?","Phone dekh raha hai ki uska message aaya ya nahi."],
+    ["Chup oye chup!","Har gaane, har plan mein Yashvi ki kami hai."],
+    ["Ek badhiya hug!","Meter phat gaya. Ab toh hamara badhiya hug banta hai."]
+  ];
+  var pool=["Htt!","Pagal hai kya?","Kaisi baatien krta hai?","Chup oye chup!","Gud bye gang!"];
+  function pt(a,r){var t=(180-a)*Math.PI/180;return [CX+r*Math.cos(t),CY-r*Math.sin(t)]}
+  function arc(a1,a2,r1,r2){var p1=pt(a1,r2),p2=pt(a2,r2),p3=pt(a2,r1),p4=pt(a1,r1);
+    return "M"+p1+" A"+r2+" "+r2+" 0 0 1 "+p2+" L"+p3+" A"+r1+" "+r1+" 0 0 0 "+p4+" Z"}
+  var NS="http://www.w3.org/2000/svg";
+  function el(n,at,par){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);par.appendChild(e);return e}
+  var zones=document.getElementById("zones"),ticks=document.getElementById("ticks"),labels=document.getElementById("labels");
+  for(var i=0;i<5;i++)el("path",{d:arc(i*36+1.5,(i+1)*36-1.5,118,160),fill:"var(--z"+(i+1)+")"},zones);
+  for(var v=0;v<=100;v+=5){var a=v*1.8,mj=v%25===0,p1=pt(a,mj?104:108),p2=pt(a,114);
+    el("line",{x1:p1[0],y1:p1[1],x2:p2[0],y2:p2[1],stroke:"var(--ink)","stroke-width":mj?2.5:1.2,"stroke-linecap":"round"},ticks)}
+  [["Htt!",0],["Pagal",25],["Hmm",50],["Chup",75],["HUG",100]].forEach(function(l){
+    var p=pt(l[1]*1.8,90),t=el("text",{x:p[0],y:p[1]+4},labels);t.textContent=l[0]});
+
+  var $=function(id){return document.getElementById(id)};
+  var needle=$("needle"),dial=$("dial"),scene=$("scene"),bubble=$("bubble");
+
+  function say(t){bubble.textContent=t;bubble.classList.remove("on");void bubble.offsetWidth;bubble.classList.add("on")}
+  function render(){
+    needle.style.setProperty("--a",(-90+level*1.8)+"deg");
+    var idx=Math.min(4,Math.floor(level/20));
+    $("status").textContent=levels[idx][0];$("note").textContent=levels[idx][1];
+    dial.classList.toggle("shake",level>=100);
+    $("figL").style.transform="translate("+(110+level*.62)+"px,0)";
+    $("figR").style.transform="translate("+(290-level*.62)+"px,0)";
+    var hug=level>=100;scene.classList.toggle("hug",hug);
+    $("cap").textContent=hug?"Ek hamara badhiya hug":"Hug loading: "+Math.round(level)+"%";
+    $("love").textContent=hug?loveLines[hugs%loveLines.length]:"";
+    $("hugs").textContent=hugs===0?"":"Ab tak "+hugs+(hugs===1?" hug bheja.":" hugs bheje.");
+    $("count").textContent=taps===0?"Abhi tak kisi ne miss nahi kiya. Pehle tum karo.":"Yashvi ko "+taps+" baar miss kiya.";
+  }
+  function save(){try{localStorage.setItem("yashvi-taps",String(taps));localStorage.setItem("yashvi-hugs",String(hugs))}catch(e){}}
+  try{var s=parseInt(localStorage.getItem("yashvi-taps"),10);if(s>0)taps=s;var g=parseInt(localStorage.getItem("yashvi-hugs"),10);if(g>0)hugs=g}catch(e){}
+
+  $("miss").addEventListener("click",function(){
+    level=Math.min(100,level+14);taps++;save();render();burst($("miss"),6);
+    say(level>=100?"Ek badhiya hug!":pool[Math.floor(Math.random()*pool.length)]);
+  });
+  $("chup").addEventListener("click",function(){level=Math.min(level,18);render();say("Chup oye chup! Itna mat soch.")});
+  $("bye").addEventListener("click",function(){level=0;taps=0;hugs=0;save();render();say("Gud bye gang!")});
+
+  function burst(btn,n){
+    var r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top;
+    for(var i=0;i<n;i++){
+      var h=document.createElement("span");h.className="burst";h.textContent="♥";
+      h.style.left=cx+"px";h.style.top=cy+"px";
+      h.style.setProperty("--dx",(Math.random()*160-80)+"px");
+      h.style.setProperty("--dy",-(60+Math.random()*110)+"px");
+      h.style.fontSize=(14+Math.random()*16)+"px";
+      document.body.appendChild(h);
+      setTimeout(function(e){e.remove()},1100,h);
+    }
+  }
+  var hugSay=["Aaja, ek badhiya hug!","Pagal hai kya? Itna tight hug!","Kaisi baatien krta hai? Hug toh banta hai.","Chup oye chup, bas hug kar.","Htt! Ab toh hug pakka."];
+  $("hug").addEventListener("click",function(){
+    level=100;hugs++;save();render();
+    say(hugSay[Math.floor(Math.random()*hugSay.length)]);
+    burst($("hug"),14);
+    scene.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});
+  });
+  setInterval(function(){
+    if(holding)return;
+    if(level>=100){holding=true;setTimeout(function(){level=86;holding=false;render()},3500)}
+    else if(level>0){level=Math.max(0,level-1);render()}
+  },1400);
+
+  render();
+  setTimeout(function(){level=32;render()},300);
+})();
+</script>
+</body>
+</html>
